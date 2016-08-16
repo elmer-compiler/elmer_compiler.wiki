@@ -63,12 +63,13 @@ becomes something like
 -export([ bar/0 ]).
 
 bar() ->
-    (elmer_runtime:partial(fun (v_x, v_y) ->
-                                   ('Elm.Basics':'+'())([v_x, v_y])
+    (elmer_runtime:partial(fun (V_x, V_y) ->
+                                   ('Elm.Basics':'+'())([V_x, V_y])
                            end, 2))([2]).
 ```
 
 As you can see, anonymous functions are wrapped in partial, and all calls are made
 using a list of arguments so the partial application can do its magic.
 
-Also from this example, you can see that `'Elm.Basics':'+'()` (the exposed `+` function from module `Basics`) is expected to already be called as any partial function (expecting a list of arguments)
+Also from this example, you can see that `'Elm.Basics':'+'()` (the exposed `+` function from module `Basics`) is called like a partially applied function.
+
