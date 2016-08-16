@@ -34,6 +34,10 @@ In Erlang, all functions have a fixed arity, there is no varargs functions in er
 much emulate having the function take a single array argument.
 
 So any function you write in elm is then wrapped by elmer into a partially applied function.
+Partial functions take a single argument, a list of values.
+
+See `elmer_runtime:partial/2`
+
 
 ```elm
 module Foo exposing (bar)
