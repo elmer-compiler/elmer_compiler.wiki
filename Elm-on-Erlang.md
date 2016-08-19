@@ -33,6 +33,29 @@ bar() ->
   22.
 ```
 
+# Unions and Tuples
+
+Elm Unions are implemented in erlang as tagged tuples, that is 
+
+```elm
+type Foo a = Bar | Baz a
+```
+
+Generates two constructors (functions):
+
+`Bar` which when invoked produces the erlang value `{'Bar', {}}`
+
+`Baz` which produces erlang values like: `{'Baz', {ValueA}}`
+
+Note that the first element of the tuple is an atom of the constructor name,
+and the second element is a tuple with the constructor data if any.
+
+Both Erlang and Elm have the notion of tuples, however, in Elm a tuple
+can be think of as just another Union with up to 9 constructors. So
+a tuple of two elements `(1, 2)` gets compiled to erlang `{'_Tuple2', {1, 2}}`
+because both tuples and unions share the same access semantics.
+
+
 # Functions
 
 In Elm all functions can be partially applied, that is, you don't need to give it all arguments it expects,
