@@ -50,11 +50,14 @@ Generates two constructors (functions):
 Note that the first element of the tuple is an atom of the constructor name,
 and the second element is a tuple with the constructor data if any.
 
+In Elm all data constructed from a Union carries the name of
+the constructor used for it. The constructor name is used for some things
+like pattern matching.
+
 Both Erlang and Elm have the notion of tuples, however, in Elm a tuple
 can be think of as just another Union with up to 9 constructors. So
 a tuple of two elements `(1, 2)` gets compiled to erlang `{'_Tuple2', {1, 2}}`
 because both tuples and unions share the same access semantics.
-
 
 # Functions
 
